@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sireesh | Discussion Notes, December 1–3, 2026</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../prism/prism.css" />
+  <style>
+    /* ── Callouts (same look as the Calc II notes) ─────────────────────────── */
+    .callout {
+      border-left: 4px solid;
+      border-radius: 4px;
+      margin: 1.2em 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .callout-title {
+      font-weight: bold;
+      font-size: 0.92em;
+      padding: 0.45em 0.9em;
+      letter-spacing: 0.01em;
+    }
+    .callout-body {
+      padding: 0.6em 1em 0.7em;
+      font-size: 0.97em;
+    }
+    .callout-body p:first-child { margin-top: 0; }
+    .callout-body p:last-child  { margin-bottom: 0; }
+
+    .callout-theorem    { border-color: hsl(220,65%,52%); background: hsl(220,55%,97%); }
+    .callout-theorem    .callout-title { background: hsl(220,55%,90%); color: hsl(220,60%,28%); }
+    .callout-definition { border-color: hsl(340,60%,52%); background: hsl(340,50%,97%); }
+    .callout-definition .callout-title { background: hsl(340,50%,91%); color: hsl(340,55%,30%); }
+    .callout-example    { border-color: hsl(270,50%,58%); background: hsl(270,40%,97%); }
+    .callout-example    .callout-title { background: hsl(270,40%,91%); color: hsl(270,50%,32%); }
+    .callout-proof      { border-color: hsl(0,0%,60%);    background: hsl(0,0%,98%); }
+    .callout-proof      .callout-title { background: hsl(0,0%,91%); color: hsl(0,0%,28%); }
+    .callout-question   { border-color: hsl(30,80%,52%);  background: hsl(35,75%,97%); }
+    .callout-question   .callout-title { background: hsl(35,70%,89%); color: hsl(30,65%,28%); }
+    .callout-exercise   { border-color: hsl(15,70%,52%);  background: hsl(15,60%,97%); }
+    .callout-exercise   .callout-title { background: hsl(15,55%,89%); color: hsl(15,60%,28%); }
+    .callout-note       { border-color: hsl(210,70%,55%); background: hsl(210,60%,96%); }
+    .callout-note       .callout-title { background: hsl(210,60%,90%); color: hsl(210,60%,30%); }
+
+    .latex-dark .callout { background: hsl(0,0%,14%); }
+    .latex-dark .callout-theorem    { border-color: hsl(220,55%,60%); }
+    .latex-dark .callout-theorem    .callout-title { background: hsl(220,35%,22%); color: hsl(220,60%,80%); }
+    .latex-dark .callout-definition { border-color: hsl(340,50%,60%); }
+    .latex-dark .callout-definition .callout-title { background: hsl(340,30%,22%); color: hsl(340,55%,78%); }
+    .latex-dark .callout-example    { border-color: hsl(270,45%,62%); }
+    .latex-dark .callout-example    .callout-title { background: hsl(270,28%,22%); color: hsl(270,50%,80%); }
+    .latex-dark .callout-proof      .callout-title { background: hsl(0,0%,20%); color: hsl(0,0%,72%); }
+    .latex-dark .callout-question   { border-color: hsl(30,75%,55%); }
+    .latex-dark .callout-question   .callout-title { background: hsl(30,35%,22%); color: hsl(30,70%,75%); }
+    .latex-dark .callout-exercise   { border-color: hsl(15,65%,55%); }
+    .latex-dark .callout-exercise   .callout-title { background: hsl(15,35%,22%); color: hsl(15,65%,76%); }
+    .latex-dark .callout-note       { border-color: hsl(210,60%,55%); }
+    .latex-dark .callout-note       .callout-title { background: hsl(210,35%,22%); color: hsl(210,60%,78%); }
+
+    /* ── Collapsible callouts (Obsidian's > [!type]- ) — every type can fold ── */
+    details.callout > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.45em 0.9em;
+      font-weight: bold;
+      font-size: 0.92em;
+      letter-spacing: 0.01em;
+    }
+    details.callout > summary::-webkit-details-marker { display: none; }
+    details.callout > summary::before { content: "\25B6\00a0"; font-size: 0.75em; opacity: 0.7; }
+    details.callout[open] > summary::before { content: "\25BC\00a0"; }
+
+    details.callout-theorem    > summary { background: hsl(220,55%,90%); color: hsl(220,60%,28%); }
+    details.callout-definition > summary { background: hsl(340,50%,91%); color: hsl(340,55%,30%); }
+    details.callout-example    > summary { background: hsl(270,40%,91%); color: hsl(270,50%,32%); }
+    details.callout-proof      > summary { background: hsl(0,0%,91%);    color: hsl(0,0%,28%); }
+    details.callout-question   > summary { background: hsl(35,70%,89%);  color: hsl(30,65%,28%); }
+    details.callout-exercise   > summary { background: hsl(15,55%,89%);  color: hsl(15,60%,28%); }
+    details.callout-note       > summary { background: hsl(210,60%,90%); color: hsl(210,60%,30%); }
+
+    .latex-dark details.callout-theorem    > summary { background: hsl(220,35%,22%); color: hsl(220,60%,80%); }
+    .latex-dark details.callout-definition > summary { background: hsl(340,30%,22%); color: hsl(340,55%,78%); }
+    .latex-dark details.callout-example    > summary { background: hsl(270,28%,22%); color: hsl(270,50%,80%); }
+    .latex-dark details.callout-proof      > summary { background: hsl(0,0%,20%);    color: hsl(0,0%,72%); }
+    .latex-dark details.callout-question   > summary { background: hsl(30,35%,22%);  color: hsl(30,70%,75%); }
+    .latex-dark details.callout-exercise   > summary { background: hsl(15,35%,22%);  color: hsl(15,65%,76%); }
+    .latex-dark details.callout-note       > summary { background: hsl(210,35%,22%); color: hsl(210,60%,78%); }
+
+    /* Wide display math scrolls instead of overflowing */
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+    }
+
+    /* Tables in notes: keep the cells centered and compact */
+    table.center-cells td,
+    table.center-cells th { text-align: center; }
+
+    /* Figures (SVG redrawn from TikZ) */
+    .diagram { text-align: center; margin: 1.2em 0; overflow-x: auto; }
+    .diagram svg { max-width: 100%; height: auto; color: inherit; }
+    .diagram-missing { border: 1px dashed currentColor; padding: 0.6em 1em; text-align: left; }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <h1>
+      <a href="../../index.html" class="no-style-link">
+        <span class="latex">S <span>i</span>R<span>e</span>E<span>s</span>H</span>.tex
+      </a>
+    </h1>
+    <p class="author">
+      <a href="../../index.html" class="no-style-link">Sireesh Vinnakota</a><br />
+      Graduate Student in Mathematics
+    </p>
+  </header>
+
+  <figure class="centered">
+    <img src="../../images/sketch.jpeg" loading="lazy" alt="Sireesh" width="300" height="200" />
+    <figcaption>
+      A sketch from a student (credit in progress).
+    </figcaption>
+  </figure>
+
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Notes from the December 1–3 discussion sections of Math 120A. We introduce $p$-groups and Sylow $p$-subgroups, state the Cauchy and Sylow theorems, and use them to find normal subgroups in groups of order $pq$, $45$, and $160$, and to show groups of order $p^2$ are abelian.
+      <br /><br />
+      <a href="grouptheory.html">&larr; Back to the course page</a>
+      <br />
+      <button id="home-button">Home</button>
+      <button id="dark-mode-toggle">Toggle dark mode</button>
+      <button id="typeface-toggle">Typeface: <span id="typeface">Latin Modern</span></button>
+    </p>
+  </div>
+
+  <nav role="navigation" class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#the-sylow-theorems">The Sylow Theorems</a>
+      </li>
+    </ol>
+  </nav>
+
+  <main>
+    <article>
+
+      <h2 id="the-sylow-theorems">The Sylow Theorems</h2>
+
+      <p>Recall that we've explored the motif of LEGO blocks in many ways so far this quarter:</p>
+
+      <ul>
+        <li>(i) Direct Products: Given groups $G, H$, create a new group $G \times H$</li>
+        <li>(ii) Simple Groups: Groups $G$ for which <del>both</del> the only normal subgroups are $\varnothing, G$. These represent the "simplest" bricks.</li>
+      </ul>
+
+      <p>We'll introduce a third notion, which will give us a partial converse to Lagrange, as well as significant mileage on describing the blocks in (i).</p>
+
+      <div class="callout callout-definition">
+        <div class="callout-title">Definition</div>
+        <div class="callout-body">
+          <p>Let $G$ be a finite group, and let $p$ be a prime. <del>A $\mathbb{Z}$ group</del> $G$ is a &lt;u&gt;$p$-group&lt;/u&gt; if $|G| = p^\alpha$ for some $\alpha \ge 0$. A $p$-group $H \le G$ is a &lt;u&gt;$p$-subgroup&lt;/u&gt;</p>
+        </div>
+      </div>
+
+      <p>Sylow's perspective is that we can "factor" groups into $p$-subgroups — to do this, we'll need to identify the "largest" ones:</p>
+
+      <div class="callout callout-definition">
+        <div class="callout-title">Definition</div>
+        <div class="callout-body">
+          <p>Let $G$ be a finite gp, $p$ prime, and consider $\alpha$ s.t. $|G| = p^\alpha m$, $p \nmid m$. A subgp. $H \le G$ of order $|H| = p^\alpha$ is called a &lt;u&gt;Sylow $p$-subgroup&lt;/u&gt;. The collection of all such is denoted:</p>
+          $$\operatorname{Syl}_p(G) = \{H \le G \mid |H| = p^\alpha,\ |G| = p^\alpha \cdot m,\ p \nmid m\}.$$
+          <p>The size of this collection is denoted $n_p(G) = |\operatorname{Syl}_p(G)|$.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-question">
+        <div class="callout-title">Question</div>
+        <div class="callout-body">
+          <p>Why are these a good structure to identify?</p>
+        </div>
+      </div>
+
+      <p>A partial answer to this comes from a partial converse to the Lagrange theorem:</p>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Theorem (Cauchy).</div>
+        <div class="callout-body">
+          <p>Let $G$ be a finite group, and let $p \mid |G|$ be a prime. Then $\exists\, H \le G$ w/ $|H| = p$.</p>
+        </div>
+      </div>
+
+      <p>subgroups' order divide the group's order, and &lt;u&gt;primes&lt;/u&gt; dividing the order correspond to subgroups. The proof is in the textbook, and is down-wind of the Class Equation. An even better result comes from Sylow:</p>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Theorem (Sylow)</div>
+        <div class="callout-body">
+          <p>Let $G$ be a finite group of order $p^\alpha m$, $p \nmid m$.</p>
+          <ul>
+            <li>(I) $\operatorname{Syl}_p(G) \neq \varnothing$.</li>
+            <li>(II) Any two Sylow $p$-subgroups are conjugate: <del>[?]</del> $\forall P, Q \in \operatorname{Syl}_p(G)$, $\exists\, g \in G$ s.t. $P = gQg^{-1}$.</li>
+            <li>(III) $n_p \equiv 1 \bmod p$, $n_p \mid m$.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>Let $p, q$ prime, $p &lt; q$. Let $|G| = pq$. For $P \in \operatorname{Syl}_p(G)$, $Q \in \operatorname{Syl}_q(G)$, we have that $Q \trianglelefteq G$.</p>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>Consider the possibilities (see table below) $n_q$ cannot be $p$, since $q &gt; p$. $\therefore n_q = 1$. So <del>$\forall g \in G$</del> $\exists!\, Q$ of order $q$ w/ $gQg^{-1} = Q$ $\forall g \in G$. $\therefore Q \trianglelefteq G$.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <table class="center-cells">
+        <thead>
+          <tr><th scope="col">$n_p$</th><th scope="col">$1 \bmod p$</th><th scope="col">$\mid q$</th><th scope="col">$1, q, \dots$</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">$n_q$</th><td>$1 \bmod q$</td><td>$\mid p$</td><td>$1, p,$ <del>[?]</del></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>Let $|G| = 45$, and show that $n_3 = 1$.</p>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>See table below. $\therefore$ both Sylow subgps are normal.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <table class="center-cells">
+        <thead>
+          <tr><th scope="col">$n_3$</th><th scope="col">$1 \bmod 3$</th><th scope="col">$\mid 5$</th><th scope="col">$1,$ <del>$5$</del> ($\not\equiv 1 \bmod 3$)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">$n_5$</th><td>$1 \bmod 5$</td><td>$\mid 9$</td><td>$1,$ <del>$3$</del>, <del>$9$</del></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>Let $|G| = 160$. Show that $\exists$ a normal subgp.</p>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>$160 = 16 \cdot 10 =$ <del>$80$</del> $2^4 \cdot 2 \cdot 5 = 2^5 \cdot 5$ (See table below) If $n_2 \neq 1$, then $n_2 = 5$, so $G \circlearrowright \operatorname{Syl}_2(G)$ by conjugation. This gives a gp. hom $\varphi : G \longrightarrow S_5$. This has to have <del>trivial</del> non-triv. kernel since $160 &gt; 120$.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <table class="center-cells">
+        <thead>
+          <tr><th scope="col">$n_2$</th><th scope="col">$1 \bmod 2$</th><th scope="col">$\mid 5$</th><th scope="col">$1,\ 5$</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">$n_5$</th><td>$1 \bmod 5$</td><td>$\mid 32$</td><td>$1,$ <del>$2$</del>, <del>$4$</del>, <del>$8$</del>, $16,$ <del>$32$</del></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>Let $G$ fin. <del>order</del> gp of order $p^2$. Then $G$ is abelian.</p>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>The order of $Z(G)$ is $1, p, p^2$. If $1$, then:</p>
+              $$\begin{aligned} |G| &amp;= |Z(G)| + \sum [G : C_G(x_i)] &amp;&amp; \text{(Class Eq'n)} \\ p^2 &amp;= 1 + p[\ \ ] \end{aligned}$$
+              <p>↯ on divisibility. Now, $|Z(G)| = p$ can be ruled out. If so, then $|G/Z(G)| = p$, so cyclic. By earlier problem, this implies $G$ abelian, so $|Z(G)| = p^2$ ↯.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <footer>
+    Template by <a href="https://github.com/vincentdoerig/latex-css">Vincent Doerig</a>.
+  </footer>
+
+  <script>
+  MathJax = { tex: { inlineMath: [['$', '$']] } };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      if (localStorage.getItem('darkMode') === 'true')
+        document.body.classList.add('latex-dark');
+      if (localStorage.getItem('typeface') === 'libertinus') {
+        document.body.classList.add('libertinus');
+        document.getElementById('typeface').textContent = 'Libertinus';
+      }
+    } catch (e) {}
+  });
+
+  document.getElementById('dark-mode-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('latex-dark');
+    try {
+      localStorage.setItem('darkMode', document.body.classList.contains('latex-dark'));
+    } catch (e) {}
+  });
+
+  document.getElementById('typeface-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('libertinus');
+    const lib = document.body.classList.contains('libertinus');
+    document.getElementById('typeface').textContent = lib ? 'Libertinus' : 'Latin Modern';
+    try {
+      localStorage.setItem('typeface', lib ? 'libertinus' : 'latin-modern');
+    } catch (e) {}
+  });
+
+  document.getElementById('home-button').addEventListener('click', () => {
+    window.location.href = '../../index.html';
+  });
+  </script>
+
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script async src="../../prism/prism.js"></script>
+
+</body>
+</html>

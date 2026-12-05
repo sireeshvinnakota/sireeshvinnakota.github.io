@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sireesh | Discussion Notes, November 17–19, 2026</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../prism/prism.css" />
+  <style>
+    /* ── Callouts (same look as the Calc II notes) ─────────────────────────── */
+    .callout {
+      border-left: 4px solid;
+      border-radius: 4px;
+      margin: 1.2em 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .callout-title {
+      font-weight: bold;
+      font-size: 0.92em;
+      padding: 0.45em 0.9em;
+      letter-spacing: 0.01em;
+    }
+    .callout-body {
+      padding: 0.6em 1em 0.7em;
+      font-size: 0.97em;
+    }
+    .callout-body p:first-child { margin-top: 0; }
+    .callout-body p:last-child  { margin-bottom: 0; }
+
+    .callout-theorem    { border-color: hsl(220,65%,52%); background: hsl(220,55%,97%); }
+    .callout-theorem    .callout-title { background: hsl(220,55%,90%); color: hsl(220,60%,28%); }
+    .callout-definition { border-color: hsl(340,60%,52%); background: hsl(340,50%,97%); }
+    .callout-definition .callout-title { background: hsl(340,50%,91%); color: hsl(340,55%,30%); }
+    .callout-example    { border-color: hsl(270,50%,58%); background: hsl(270,40%,97%); }
+    .callout-example    .callout-title { background: hsl(270,40%,91%); color: hsl(270,50%,32%); }
+    .callout-proof      { border-color: hsl(0,0%,60%);    background: hsl(0,0%,98%); }
+    .callout-proof      .callout-title { background: hsl(0,0%,91%); color: hsl(0,0%,28%); }
+    .callout-question   { border-color: hsl(30,80%,52%);  background: hsl(35,75%,97%); }
+    .callout-question   .callout-title { background: hsl(35,70%,89%); color: hsl(30,65%,28%); }
+    .callout-exercise   { border-color: hsl(15,70%,52%);  background: hsl(15,60%,97%); }
+    .callout-exercise   .callout-title { background: hsl(15,55%,89%); color: hsl(15,60%,28%); }
+    .callout-note       { border-color: hsl(210,70%,55%); background: hsl(210,60%,96%); }
+    .callout-note       .callout-title { background: hsl(210,60%,90%); color: hsl(210,60%,30%); }
+
+    .latex-dark .callout { background: hsl(0,0%,14%); }
+    .latex-dark .callout-theorem    { border-color: hsl(220,55%,60%); }
+    .latex-dark .callout-theorem    .callout-title { background: hsl(220,35%,22%); color: hsl(220,60%,80%); }
+    .latex-dark .callout-definition { border-color: hsl(340,50%,60%); }
+    .latex-dark .callout-definition .callout-title { background: hsl(340,30%,22%); color: hsl(340,55%,78%); }
+    .latex-dark .callout-example    { border-color: hsl(270,45%,62%); }
+    .latex-dark .callout-example    .callout-title { background: hsl(270,28%,22%); color: hsl(270,50%,80%); }
+    .latex-dark .callout-proof      .callout-title { background: hsl(0,0%,20%); color: hsl(0,0%,72%); }
+    .latex-dark .callout-question   { border-color: hsl(30,75%,55%); }
+    .latex-dark .callout-question   .callout-title { background: hsl(30,35%,22%); color: hsl(30,70%,75%); }
+    .latex-dark .callout-exercise   { border-color: hsl(15,65%,55%); }
+    .latex-dark .callout-exercise   .callout-title { background: hsl(15,35%,22%); color: hsl(15,65%,76%); }
+    .latex-dark .callout-note       { border-color: hsl(210,60%,55%); }
+    .latex-dark .callout-note       .callout-title { background: hsl(210,35%,22%); color: hsl(210,60%,78%); }
+
+    /* ── Collapsible callouts (Obsidian's > [!type]- ) — every type can fold ── */
+    details.callout > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.45em 0.9em;
+      font-weight: bold;
+      font-size: 0.92em;
+      letter-spacing: 0.01em;
+    }
+    details.callout > summary::-webkit-details-marker { display: none; }
+    details.callout > summary::before { content: "\25B6\00a0"; font-size: 0.75em; opacity: 0.7; }
+    details.callout[open] > summary::before { content: "\25BC\00a0"; }
+
+    details.callout-theorem    > summary { background: hsl(220,55%,90%); color: hsl(220,60%,28%); }
+    details.callout-definition > summary { background: hsl(340,50%,91%); color: hsl(340,55%,30%); }
+    details.callout-example    > summary { background: hsl(270,40%,91%); color: hsl(270,50%,32%); }
+    details.callout-proof      > summary { background: hsl(0,0%,91%);    color: hsl(0,0%,28%); }
+    details.callout-question   > summary { background: hsl(35,70%,89%);  color: hsl(30,65%,28%); }
+    details.callout-exercise   > summary { background: hsl(15,55%,89%);  color: hsl(15,60%,28%); }
+    details.callout-note       > summary { background: hsl(210,60%,90%); color: hsl(210,60%,30%); }
+
+    .latex-dark details.callout-theorem    > summary { background: hsl(220,35%,22%); color: hsl(220,60%,80%); }
+    .latex-dark details.callout-definition > summary { background: hsl(340,30%,22%); color: hsl(340,55%,78%); }
+    .latex-dark details.callout-example    > summary { background: hsl(270,28%,22%); color: hsl(270,50%,80%); }
+    .latex-dark details.callout-proof      > summary { background: hsl(0,0%,20%);    color: hsl(0,0%,72%); }
+    .latex-dark details.callout-question   > summary { background: hsl(30,35%,22%);  color: hsl(30,70%,75%); }
+    .latex-dark details.callout-exercise   > summary { background: hsl(15,35%,22%);  color: hsl(15,65%,76%); }
+    .latex-dark details.callout-note       > summary { background: hsl(210,35%,22%); color: hsl(210,60%,78%); }
+
+    /* Wide display math scrolls instead of overflowing */
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+    }
+
+    /* Tables in notes: keep the cells centered and compact */
+    table.center-cells td,
+    table.center-cells th { text-align: center; }
+
+    /* Figures (SVG redrawn from TikZ) */
+    .diagram { text-align: center; margin: 1.2em 0; overflow-x: auto; }
+    .diagram svg { max-width: 100%; height: auto; color: inherit; }
+    .diagram-missing { border: 1px dashed currentColor; padding: 0.6em 1em; text-align: left; }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <h1>
+      <a href="../../index.html" class="no-style-link">
+        <span class="latex">S <span>i</span>R<span>e</span>E<span>s</span>H</span>.tex
+      </a>
+    </h1>
+    <p class="author">
+      <a href="../../index.html" class="no-style-link">Sireesh Vinnakota</a><br />
+      Graduate Student in Mathematics
+    </p>
+  </header>
+
+  <figure class="centered">
+    <img src="../../images/sketch.jpeg" loading="lazy" alt="Sireesh" width="300" height="200" />
+    <figcaption>
+      A sketch from a student (credit in progress).
+    </figcaption>
+  </figure>
+
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Notes from the November 17–19 discussion sections of Math 120A. We review properties of homomorphisms and state the four isomorphism theorems, then count homomorphisms $\mathbb{Z}_{24} \to \mathbb{Z}_{18}$.
+      <br /><br />
+      <a href="grouptheory.html">&larr; Back to the course page</a>
+      <br />
+      <button id="home-button">Home</button>
+      <button id="dark-mode-toggle">Toggle dark mode</button>
+      <button id="typeface-toggle">Typeface: <span id="typeface">Latin Modern</span></button>
+    </p>
+  </div>
+
+  <nav role="navigation" class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#the-isomorphism-theorems">The Isomorphism Theorems</a>
+      </li>
+    </ol>
+  </nav>
+
+  <main>
+    <article>
+
+      <h2 id="the-isomorphism-theorems">The Isomorphism Theorems</h2>
+
+      <div class="callout callout-definition">
+        <div class="callout-title">Definition</div>
+        <div class="callout-body">
+          <p>Let $(G,\circ)$, $(H,*)$ be groups, and let $\varphi : G \to H$ be a map satisfying, $\forall g_1, g_2 \in G$,</p>
+          $$\varphi(g_1 \circ g_2) = \varphi(g_1) * \varphi(g_2)$$
+          <p>Then we say $\varphi$ is a &lt;u&gt;group homomorphism&lt;/u&gt;.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Proposition</div>
+        <div class="callout-body">
+          <p>Let $\varphi : G \to H$ be a gp homomorphism. Then</p>
+          <ul>
+            <li>(i) $\varphi(e_G) = e_H$</li>
+          </ul>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>$\forall g \in G$, $\varphi(g) = \varphi(g \cdot e_G) = \varphi(g) \cdot \varphi(e_G)$, then Left Cancellation.</p>
+            </div>
+          </details>
+          <ul>
+            <li>(ii) $\varphi(g^{-1}) = \varphi(g)^{-1}$</li>
+          </ul>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>$\varphi(e_G) = \varphi(g \cdot g^{-1}) = \varphi(g) \cdot \varphi(g^{-1}) = e_H$. There's a unique el't in $H$ satisfying this criterion.</p>
+            </div>
+          </details>
+          <ul>
+            <li>(iii) Let $K \le G$, then $\varphi(K) \le H$.</li>
+          </ul>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>$\varphi(K) \ni e_H$, so non-empty. Let $x, y \in K$. Then we'll show $\varphi(xy^{-1}) \in \varphi(K)$.</p>
+              $$\varphi(x) * \varphi(y)^{-1} = \varphi(xy^{-1}) \in \varphi(K)$$
+              <p>since $xy^{-1} \in K$, we're done.</p>
+            </div>
+          </details>
+          <ul>
+            <li>(iv) Let $J \le H$. Then $\varphi^{-1}(J) \le G$.</li>
+          </ul>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>Let $x, y \in \varphi^{-1}(J)$, we'll show $xy^{-1} \in \varphi(J)$.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      $$\varphi(xy^{-1}) = \varphi(x) \cdot \varphi(y)^{-1} \in J \quad \text{since } \varphi(x), \varphi(y) \in J \le G.$$
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>Let $(GL_2(\mathbb{R}), \times)$ be invertible matrices under mult. and define the map</p>
+        </div>
+      </div>
+
+      $$\varphi\left(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\right) = a + d$$
+
+      <p>Is this a gp. hom?</p>
+
+      <blockquote>
+        <details class="callout callout-proof">
+          <summary>Sketch</summary>
+          <div class="callout-body">
+            $$\underset{A}{\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}} \underset{B}{\begin{pmatrix} x &amp; y \\ z &amp; w \end{pmatrix}} = \begin{pmatrix} ax + bz &amp; ay + bw \\ cx + dz &amp; cy + dw \end{pmatrix}$$
+            $$\underbrace{\varphi\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} + \varphi\begin{pmatrix} x &amp; y \\ z &amp; w \end{pmatrix}}_{= a + d + x + w} \neq \underbrace{\varphi(AB)}_{= ax + bz + cy + dw}.$$
+          </div>
+        </details>
+      </blockquote>
+
+      <div class="callout callout-question">
+        <div class="callout-title">Question</div>
+        <div class="callout-body">
+          <p>Recall that we have a close correspondence between quotient groups, normal subgroups, and quotient groups. If we have a normal subgroup, we can take a quotient - what does the quotient mean when the normal subgroup is the kernel of a group homomorphism?</p>
+        </div>
+      </div>
+
+      <p>This is a fantastic theorem:</p>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Theorem (First Isomorphism Theorem)</div>
+        <div class="callout-body">
+          <p>$\varphi : G \to H$ gp. hom. Then $G/\ker(\varphi) \cong \operatorname{im}(\varphi)$.</p>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              <p>Consider the homomorphism</p>
+              $$\begin{aligned} \psi : G/\ker(\varphi) &amp;\longrightarrow \operatorname{im}(\varphi) \le H \\ g\ker(\varphi) &amp;\longmapsto \varphi(g) \end{aligned}$$
+              <p>This is clearly a gp. hom since $\varphi$ is assumed to be. We need to check:</p>
+              <ul>
+                <li>&lt;u&gt;Well defined:&lt;/u&gt; Let $g\ker(\varphi) = h\ker(\varphi)$. WTS $\psi(g\ker(\varphi)) = \psi(h\ker(\varphi))$. Since $g \equiv h \pmod{\ker\varphi}$ $\exists\, k \in \ker(\varphi)$ s.t. $g = hk$. Then:
+                  $$\begin{aligned} \psi(g\ker(\varphi)) = \varphi(g) = \varphi(hk) &amp;= \varphi(h) \cdot \underbrace{\varphi(k)}_{e_H} \\ &amp;= h\ker\varphi. \end{aligned}$$</li>
+                <li>&lt;u&gt;Onto:&lt;/u&gt; Every map surjects onto its image.</li>
+                <li>&lt;u&gt;1:1:&lt;/u&gt; Suppose $\psi(g\ker\varphi) = \psi(h\ker(\varphi))$. Then $\varphi(g) = \varphi(h)$. Consider $h^{-1}g \in G$,
+                  $$\varphi(h^{-1}g) = (\varphi(h))^{-1} \cdot \varphi(g) = e_H \quad \text{by } \nearrow$$
+                  $\therefore \exists\, k \in \ker(\varphi)$ s.t. <del>[?]</del> $g = hk$, and thus $g\ker(\varphi) \equiv h\ker(\varphi)$. $\blacksquare$</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Theorem (Second/Diamond Isomorphism Theorem)</div>
+        <div class="callout-body">
+          <p>Let $H, N \le G$ subgroups, with $N \trianglelefteq G$. Then $HN \leq G$ , $H \cap N \trianglelefteq H$, and $H/H \cap N \cong HN/N$.</p>
+        </div>
+      </div>
+
+      <div class="diagram">
+<svg viewBox="0 0 300 325" width="300" role="img" aria-label="Diamond diagram: G above HN; HN joined to H and, by a double line, to N; H joined by a double line to H intersect N; N joined to H intersect N; H intersect N above the trivial group.">
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="150" y1="34" x2="150" y2="78"/>
+    <line x1="135" y1="105" x2="72" y2="155"/>
+    <line x1="163.6" y1="106.7" x2="226.6" y2="156.7"/>
+    <line x1="166.4" y1="103.3" x2="229.4" y2="153.3"/>
+    <line x1="70.6" y1="183.7" x2="133.6" y2="233.7"/>
+    <line x1="73.4" y1="180.3" x2="136.4" y2="230.3"/>
+    <line x1="228" y1="182" x2="165" y2="232"/>
+    <line x1="150" y1="255" x2="150" y2="292"/>
+  </g>
+  <g fill="currentColor" font-family="'Latin Modern Math','STIX Two Math','Times New Roman',serif" font-size="20" text-anchor="middle">
+    <text x="150" y="27" font-style="italic">G</text>
+    <text x="150" y="99" font-style="italic">HN</text>
+    <text x="60" y="176" font-style="italic">H</text>
+    <text x="240" y="176" font-style="italic">N</text>
+    <text x="150" y="251"><tspan font-style="italic">H</tspan> ∩ <tspan font-style="italic">N</tspan></text>
+    <text x="150" y="314">{<tspan font-style="italic">e</tspan>}</text>
+  </g>
+</svg>
+      </div>
+
+      <p>(hence diamond.)</p>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Theorem (Third/"Cancel like fractions" Isomorphism Theorem)</div>
+        <div class="callout-body">
+          <p>Let $G$ gp, $N, H \trianglelefteq G$ w/ $N \subset H$. Then</p>
+          $$G/H \cong (G/N)/(H/N)$$
+        </div>
+      </div>
+
+      <div class="callout callout-theorem">
+        <div class="callout-title">Theorem (Fourth/Lattice/Correspondence Isomorphism Theorem)</div>
+        <div class="callout-body">
+          <p>Let $G$ group, $N \trianglelefteq G$. <del>Then the pairing for $H \le G$ via $H \mapsto H/N$</del> Then there is a one to one correspondence:</p>
+          $$\begin{aligned} \left\{\begin{matrix} \text{Subgroups of } G \\ H \le G \end{matrix}\right\} &amp;\overset{1:1}{\longleftrightarrow} \left\{\begin{matrix} \text{Subgroups of } G/N \\ \text{above } \{e\} \cong eN \end{matrix}\right\} \\ H &amp;\longmapsto H/N \end{aligned}$$
+        </div>
+      </div>
+
+      <p>This theorem gives us the diagram:</p>
+
+      <div class="diagram">
+<svg viewBox="0 0 360 320" width="360" role="img" aria-label="Lattice correspondence: G, H1, H2, N, and the trivial group in a column on the left; arrows send G to G/N, H1 to H1/N, H2 to H2/N, and N to the trivial group, isomorphic to eN, in a column on the right.">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  </defs>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="88" y1="24" x2="225" y2="24" marker-end="url(#a2)"/>
+    <line x1="88" y1="89" x2="225" y2="89" marker-end="url(#a2)"/>
+    <line x1="88" y1="154" x2="225" y2="154" marker-end="url(#a2)"/>
+    <line x1="88" y1="219" x2="218" y2="219" marker-end="url(#a2)"/>
+    <line x1="60" y1="38" x2="60" y2="72"/>
+    <line x1="60" y1="103" x2="60" y2="137"/>
+    <line x1="60" y1="168" x2="60" y2="202"/>
+    <line x1="60" y1="233" x2="60" y2="267"/>
+    <line x1="275" y1="38" x2="275" y2="72"/>
+    <line x1="275" y1="103" x2="275" y2="137"/>
+    <line x1="275" y1="168" x2="275" y2="202"/>
+  </g>
+  <g fill="currentColor" font-family="'Latin Modern Math','STIX Two Math','Times New Roman',serif" font-size="20" text-anchor="middle">
+    <text x="60" y="31" font-style="italic">G</text>
+    <text x="60" y="96"><tspan font-style="italic">H</tspan><tspan font-size="14" dy="5">1</tspan></text>
+    <text x="60" y="161"><tspan font-style="italic">H</tspan><tspan font-size="14" dy="5">2</tspan></text>
+    <text x="60" y="226" font-style="italic">N</text>
+    <text x="60" y="291">{<tspan font-style="italic">e</tspan>}</text>
+    <text x="275" y="31"><tspan font-style="italic">G</tspan>/<tspan font-style="italic">N</tspan></text>
+    <text x="275" y="96"><tspan font-style="italic">H</tspan><tspan font-size="14" dy="5">1</tspan><tspan dy="-5">/</tspan><tspan font-style="italic">N</tspan></text>
+    <text x="275" y="161"><tspan font-style="italic">H</tspan><tspan font-size="14" dy="5">2</tspan><tspan dy="-5">/</tspan><tspan font-style="italic">N</tspan></text>
+    <text x="285" y="226">{<tspan font-style="italic">e</tspan>} ≅ <tspan font-style="italic">eN</tspan></text>
+  </g>
+</svg>
+      </div>
+
+      <p>(Hence lattice.) As a final note on group homomorphisms, "image of generators are generators of the image."</p>
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>$\mathbb{Z}_{24} \longrightarrow \mathbb{Z}_{18}$ is uniquely determined by where it sends &lt;u&gt;a&lt;/u&gt; generator, say 1. Since $\operatorname{im}(\varphi)$ must be a subgp, it must have order dividing $18 \leadsto \in \{1, 2, 3, 6, 9, 18\}$ also by First Ism. Thm,</p>
+        </div>
+      </div>
+
+      $$|G| = 24/|\ker(\varphi)| = |\operatorname{im}(\varphi)| \implies |\ker(\varphi)| \mid 24 \text{ as well.}$$
+
+      <p>$\implies |\ker(\varphi)| \in \{$<del>$1$</del>, <del>$2$</del>, <del>$3$</del>, $\boxed{4}$, <del>$6$</del>, $\boxed{8}$, $\boxed{12}$, $\boxed{24}\}$. Then if</p>
+
+      $$|\ker\varphi| = \begin{cases} 4, &amp; |\operatorname{im}(\varphi)| = 6 &amp; 1 \mapsto \bar{3},\ [?],\ \overline{15}, \\ 8, &amp; |\operatorname{im}(\varphi)| = 3 &amp; 1 \mapsto \bar{6},\quad 1 \mapsto \overline{12} \\ 12, &amp; |\operatorname{im}(\varphi)| = 2 &amp; 1 \mapsto \bar{9} \\ 24, &amp; |\operatorname{im}(\varphi)| = 1. &amp; \text{TRIVIAL HOM} \quad \varphi(a) = e \in \mathbb{Z}/18\mathbb{Z} \end{cases}$$
+
+      <div class="callout callout-example">
+        <div class="callout-title">Example</div>
+        <div class="callout-body">
+          <p>$\mathbb{Q}/\mathbb{Z} \cong \mathbb{Q}$?</p>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <footer>
+    Template by <a href="https://github.com/vincentdoerig/latex-css">Vincent Doerig</a>.
+  </footer>
+
+  <script>
+  MathJax = { tex: { inlineMath: [['$', '$']] } };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      if (localStorage.getItem('darkMode') === 'true')
+        document.body.classList.add('latex-dark');
+      if (localStorage.getItem('typeface') === 'libertinus') {
+        document.body.classList.add('libertinus');
+        document.getElementById('typeface').textContent = 'Libertinus';
+      }
+    } catch (e) {}
+  });
+
+  document.getElementById('dark-mode-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('latex-dark');
+    try {
+      localStorage.setItem('darkMode', document.body.classList.contains('latex-dark'));
+    } catch (e) {}
+  });
+
+  document.getElementById('typeface-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('libertinus');
+    const lib = document.body.classList.contains('libertinus');
+    document.getElementById('typeface').textContent = lib ? 'Libertinus' : 'Latin Modern';
+    try {
+      localStorage.setItem('typeface', lib ? 'libertinus' : 'latin-modern');
+    } catch (e) {}
+  });
+
+  document.getElementById('home-button').addEventListener('click', () => {
+    window.location.href = '../../index.html';
+  });
+  </script>
+
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script async src="../../prism/prism.js"></script>
+
+</body>
+</html>
