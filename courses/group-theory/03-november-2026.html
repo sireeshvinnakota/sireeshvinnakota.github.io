@@ -158,7 +158,7 @@
         <div class="callout-body">
           <p>Let $(G,\circ)$ and $(H,*)$ be groups, <del>and let</del> $\varphi : G \to H$ satisfying, $\forall g,h \in G$</p>
           $$\varphi(g \circ h) = \varphi(g) * \varphi(h)$$
-          <p>is called a &lt;u&gt;group homomorphism&lt;/u&gt;. If $\varphi$ is additionally a bijection, we say it's an &lt;u&gt;isomorphism&lt;/u&gt;.</p>
+          <p>is called a <u>group homomorphism</u>. If $\varphi$ is additionally a bijection, we say it's an <u>isomorphism</u>.</p>
         </div>
       </div>
 
@@ -170,29 +170,19 @@
             <summary>Proof</summary>
             <div class="callout-body">
               <p>See that $H = \langle r \rangle \le D_4$ has the morphism:</p>
+              $$\begin{aligned} \varphi : H &amp;\longrightarrow \mathbb{Z}_4 \\ r^k &amp;\longmapsto k \end{aligned}$$
+              <p>We check three conditions:</p>
+              <ul>
+                <li><u>1:1:</u> Suppose $\exists\, r^k, r^j \in H$ s.t. $\varphi(r^k) = \varphi(r^j) \implies j \equiv k \pmod 4$. WLOG, $j = k + 4 \cdot n$ for some $n \in \mathbb{N}$, so we have
+                  $$r^j = r^{k + 4 \cdot n} = r^k \cdot (r^4)^n = r^k \cdot 1 = r^k$$</li>
+                <li><u>Onto:</u> Let $k \in \mathbb{Z}_4$, then consider $r^k \in H$.</li>
+                <li><u>Homomorphism:</u> Let $r^k, r^j \in H$, then
+                  $$k + j = \varphi(r^k \cdot r^j) = \varphi(r^k) + \varphi(r^j) = k + j \quad \text{:)}$$</li>
+              </ul>
             </div>
           </details>
-          $$\begin{aligned} \varphi : H &amp;\longrightarrow \mathbb{Z}_4 \\ r^k &amp;\longmapsto k \end{aligned}$$
-          <blockquote>
-            <p>We check three conditions:</p>
-            <ul>
-              <li>&lt;u&gt;1:1:&lt;/u&gt; Suppose $\exists\, r^k, r^j \in H$ s.t. $\varphi(r^k) = \varphi(r^j) \implies j \equiv k \pmod 4$. WLOG, $j = k + 4 \cdot n$ for some $n \in \mathbb{N}$, so we have</li>
-            </ul>
-          </blockquote>
         </div>
       </div>
-
-      $$r^j = r^{k + 4 \cdot n} = r^k \cdot (r^4)^n = r^k \cdot 1 = r^k$$
-
-      <blockquote>
-        <blockquote>
-          <ul>
-            <li>&lt;u&gt;Onto:&lt;/u&gt; Let $k \in \mathbb{Z}_4$, then consider $r^k \in H$.</li>
-            <li>&lt;u&gt;Homomorphism:&lt;/u&gt; Let $r^k, r^j \in H$, then</li>
-          </ul>
-          $$k + j = \varphi(r^k \cdot r^j) = \varphi(r^k) + \varphi(r^j) = k + j \quad \text{:)}$$
-        </blockquote>
-      </blockquote>
 
       <div class="callout callout-theorem">
         <div class="callout-title">Theorem</div>

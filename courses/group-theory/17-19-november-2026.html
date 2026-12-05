@@ -158,7 +158,7 @@
         <div class="callout-body">
           <p>Let $(G,\circ)$, $(H,*)$ be groups, and let $\varphi : G \to H$ be a map satisfying, $\forall g_1, g_2 \in G$,</p>
           $$\varphi(g_1 \circ g_2) = \varphi(g_1) * \varphi(g_2)$$
-          <p>Then we say $\varphi$ is a &lt;u&gt;group homomorphism&lt;/u&gt;.</p>
+          <p>Then we say $\varphi$ is a <u>group homomorphism</u>.</p>
         </div>
       </div>
 
@@ -202,33 +202,27 @@
             <summary>Sketch</summary>
             <div class="callout-body">
               <p>Let $x, y \in \varphi^{-1}(J)$, we'll show $xy^{-1} \in \varphi(J)$.</p>
+              $$\varphi(xy^{-1}) = \varphi(x) \cdot \varphi(y)^{-1} \in J \quad \text{since } \varphi(x), \varphi(y) \in J \le G.$$
             </div>
           </details>
         </div>
       </div>
 
-      $$\varphi(xy^{-1}) = \varphi(x) \cdot \varphi(y)^{-1} \in J \quad \text{since } \varphi(x), \varphi(y) \in J \le G.$$
-
       <div class="callout callout-example">
         <div class="callout-title">Example</div>
         <div class="callout-body">
           <p>Let $(GL_2(\mathbb{R}), \times)$ be invertible matrices under mult. and define the map</p>
+          $$\varphi\left(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\right) = a + d$$
+          <p>Is this a gp. hom?</p>
+          <details class="callout callout-proof">
+            <summary>Sketch</summary>
+            <div class="callout-body">
+              $$\underset{A}{\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}} \underset{B}{\begin{pmatrix} x &amp; y \\ z &amp; w \end{pmatrix}} = \begin{pmatrix} ax + bz &amp; ay + bw \\ cx + dz &amp; cy + dw \end{pmatrix}$$
+              $$\underbrace{\varphi\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} + \varphi\begin{pmatrix} x &amp; y \\ z &amp; w \end{pmatrix}}_{= a + d + x + w} \neq \underbrace{\varphi(AB)}_{= ax + bz + cy + dw}.$$
+            </div>
+          </details>
         </div>
       </div>
-
-      $$\varphi\left(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\right) = a + d$$
-
-      <p>Is this a gp. hom?</p>
-
-      <blockquote>
-        <details class="callout callout-proof">
-          <summary>Sketch</summary>
-          <div class="callout-body">
-            $$\underset{A}{\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}} \underset{B}{\begin{pmatrix} x &amp; y \\ z &amp; w \end{pmatrix}} = \begin{pmatrix} ax + bz &amp; ay + bw \\ cx + dz &amp; cy + dw \end{pmatrix}$$
-            $$\underbrace{\varphi\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} + \varphi\begin{pmatrix} x &amp; y \\ z &amp; w \end{pmatrix}}_{= a + d + x + w} \neq \underbrace{\varphi(AB)}_{= ax + bz + cy + dw}.$$
-          </div>
-        </details>
-      </blockquote>
 
       <div class="callout callout-question">
         <div class="callout-title">Question</div>
@@ -250,10 +244,10 @@
               $$\begin{aligned} \psi : G/\ker(\varphi) &amp;\longrightarrow \operatorname{im}(\varphi) \le H \\ g\ker(\varphi) &amp;\longmapsto \varphi(g) \end{aligned}$$
               <p>This is clearly a gp. hom since $\varphi$ is assumed to be. We need to check:</p>
               <ul>
-                <li>&lt;u&gt;Well defined:&lt;/u&gt; Let $g\ker(\varphi) = h\ker(\varphi)$. WTS $\psi(g\ker(\varphi)) = \psi(h\ker(\varphi))$. Since $g \equiv h \pmod{\ker\varphi}$ $\exists\, k \in \ker(\varphi)$ s.t. $g = hk$. Then:
+                <li><u>Well defined:</u> Let $g\ker(\varphi) = h\ker(\varphi)$. WTS $\psi(g\ker(\varphi)) = \psi(h\ker(\varphi))$. Since $g \equiv h \pmod{\ker\varphi}$ $\exists\, k \in \ker(\varphi)$ s.t. $g = hk$. Then:
                   $$\begin{aligned} \psi(g\ker(\varphi)) = \varphi(g) = \varphi(hk) &amp;= \varphi(h) \cdot \underbrace{\varphi(k)}_{e_H} \\ &amp;= h\ker\varphi. \end{aligned}$$</li>
-                <li>&lt;u&gt;Onto:&lt;/u&gt; Every map surjects onto its image.</li>
-                <li>&lt;u&gt;1:1:&lt;/u&gt; Suppose $\psi(g\ker\varphi) = \psi(h\ker(\varphi))$. Then $\varphi(g) = \varphi(h)$. Consider $h^{-1}g \in G$,
+                <li><u>Onto:</u> Every map surjects onto its image.</li>
+                <li><u>1:1:</u> Suppose $\psi(g\ker\varphi) = \psi(h\ker(\varphi))$. Then $\varphi(g) = \varphi(h)$. Consider $h^{-1}g \in G$,
                   $$\varphi(h^{-1}g) = (\varphi(h))^{-1} \cdot \varphi(g) = e_H \quad \text{by } \nearrow$$
                   $\therefore \exists\, k \in \ker(\varphi)$ s.t. <del>[?]</del> $g = hk$, and thus $g\ker(\varphi) \equiv h\ker(\varphi)$. $\blacksquare$</li>
               </ul>
@@ -349,15 +343,12 @@
       <div class="callout callout-example">
         <div class="callout-title">Example</div>
         <div class="callout-body">
-          <p>$\mathbb{Z}_{24} \longrightarrow \mathbb{Z}_{18}$ is uniquely determined by where it sends &lt;u&gt;a&lt;/u&gt; generator, say 1. Since $\operatorname{im}(\varphi)$ must be a subgp, it must have order dividing $18 \leadsto \in \{1, 2, 3, 6, 9, 18\}$ also by First Ism. Thm,</p>
+          <p>$\mathbb{Z}_{24} \longrightarrow \mathbb{Z}_{18}$ is uniquely determined by where it sends <u>a</u> generator, say 1. Since $\operatorname{im}(\varphi)$ must be a subgp, it must have order dividing $18 \leadsto \in \{1, 2, 3, 6, 9, 18\}$ also by First Ism. Thm,</p>
+          $$|G| = 24/|\ker(\varphi)| = |\operatorname{im}(\varphi)| \implies |\ker(\varphi)| \mid 24 \text{ as well.}$$
+          <p>$\implies |\ker(\varphi)| \in \{$<del>$1$</del>, <del>$2$</del>, <del>$3$</del>, $\boxed{4}$, <del>$6$</del>, $\boxed{8}$, $\boxed{12}$, $\boxed{24}\}$. Then if</p>
+          $$|\ker\varphi| = \begin{cases} 4, &amp; |\operatorname{im}(\varphi)| = 6 &amp; 1 \mapsto \bar{3},\ [?],\ \overline{15}, \\ 8, &amp; |\operatorname{im}(\varphi)| = 3 &amp; 1 \mapsto \bar{6},\quad 1 \mapsto \overline{12} \\ 12, &amp; |\operatorname{im}(\varphi)| = 2 &amp; 1 \mapsto \bar{9} \\ 24, &amp; |\operatorname{im}(\varphi)| = 1. &amp; \text{TRIVIAL HOM} \quad \varphi(a) = e \in \mathbb{Z}/18\mathbb{Z} \end{cases}$$
         </div>
       </div>
-
-      $$|G| = 24/|\ker(\varphi)| = |\operatorname{im}(\varphi)| \implies |\ker(\varphi)| \mid 24 \text{ as well.}$$
-
-      <p>$\implies |\ker(\varphi)| \in \{$<del>$1$</del>, <del>$2$</del>, <del>$3$</del>, $\boxed{4}$, <del>$6$</del>, $\boxed{8}$, $\boxed{12}$, $\boxed{24}\}$. Then if</p>
-
-      $$|\ker\varphi| = \begin{cases} 4, &amp; |\operatorname{im}(\varphi)| = 6 &amp; 1 \mapsto \bar{3},\ [?],\ \overline{15}, \\ 8, &amp; |\operatorname{im}(\varphi)| = 3 &amp; 1 \mapsto \bar{6},\quad 1 \mapsto \overline{12} \\ 12, &amp; |\operatorname{im}(\varphi)| = 2 &amp; 1 \mapsto \bar{9} \\ 24, &amp; |\operatorname{im}(\varphi)| = 1. &amp; \text{TRIVIAL HOM} \quad \varphi(a) = e \in \mathbb{Z}/18\mathbb{Z} \end{cases}$$
 
       <div class="callout callout-example">
         <div class="callout-title">Example</div>

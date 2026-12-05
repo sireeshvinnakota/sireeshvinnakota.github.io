@@ -156,24 +156,20 @@
       <div class="callout callout-definition">
         <div class="callout-title">Definition</div>
         <div class="callout-body">
-          <p>Let $X$ be a set, $G$ group. A &lt;u&gt;left $G$-action on $X$&lt;/u&gt; is a map</p>
+          <p>Let $X$ be a set, $G$ group. A <u>left $G$-action on $X$</u> is a map</p>
           $$\begin{aligned} G \times X &amp;\longrightarrow X \\ (g, x) &amp;\longmapsto g \cdot x \end{aligned}$$
+          <p>satisfying:</p>
+          <ul>
+            <li>[G1] $e_G \cdot x = x$ $\quad \forall x \in X$</li>
+            <li>[G2] $\forall g_1, g_2 \in G$, $g_2 \cdot (g_1 \cdot x) = g_2g_1 \cdot x$</li>
+          </ul>
         </div>
       </div>
-
-      <p>satisfying:</p>
-
-      <blockquote>
-        <ul>
-          <li>[G1] $e_G \cdot x = x$ $\quad \forall x \in X$</li>
-          <li>[G2] $\forall g_1, g_2 \in G$, $g_2 \cdot (g_1 \cdot x) = g_2g_1 \cdot x$</li>
-        </ul>
-      </blockquote>
 
       <div class="callout callout-example">
         <div class="callout-title">Example</div>
         <div class="callout-body">
-          <p>Let $G = GL_2(\mathbb{R})$, $X = \mathbb{R}^2$, then $G \circlearrowright X$ &lt;u&gt;by left multiplication&lt;/u&gt;:</p>
+          <p>Let $G = GL_2(\mathbb{R})$, $X = \mathbb{R}^2$, then $G \circlearrowright X$ <u>by left multiplication</u>:</p>
           $$\begin{aligned} GL_2(\mathbb{R}) \times \mathbb{R}^2 &amp;\longrightarrow \mathbb{R}^2 \\ \left(M, \begin{pmatrix} x \\ y \end{pmatrix}\right) &amp;\longmapsto M\begin{pmatrix} x \\ y \end{pmatrix} \end{aligned}$$
         </div>
       </div>
@@ -188,7 +184,7 @@
       <div class="callout callout-example">
         <div class="callout-title">Example</div>
         <div class="callout-body">
-          <p>A subgroup $H \le G$ acts &lt;u&gt;by conjugation&lt;/u&gt;:</p>
+          <p>A subgroup $H \le G$ acts <u>by conjugation</u>:</p>
           $$\begin{aligned} H \times G &amp;\longrightarrow G \\ (h, g) &amp;\longmapsto hgh^{-1} \end{aligned}$$
           <details class="callout callout-proof">
             <summary>Sketch</summary>
@@ -203,9 +199,9 @@
       <div class="callout callout-definition">
         <div class="callout-title">Definition</div>
         <div class="callout-body">
-          <p>Let $G \circlearrowright X$. <del>The</del> For a given $x \in X$, define the &lt;u&gt;orbit&lt;/u&gt;</p>
+          <p>Let $G \circlearrowright X$. <del>The</del> For a given $x \in X$, define the <u>orbit</u></p>
           $$\operatorname{Orb}(x) = \mathcal{O}_x := \{g \cdot x \mid g \in G\}$$
-          <p>We say that two elements of the same orbit are &lt;u&gt;$G$-equivalent&lt;/u&gt;. The &lt;u&gt;stabilizer subgroup&lt;/u&gt; of a given $x \in X$ is:</p>
+          <p>We say that two elements of the same orbit are <u>$G$-equivalent</u>. The <u>stabilizer subgroup</u> of a given $x \in X$ is:</p>
           $$\operatorname{Stab}(x) = \{g \in G \mid g \cdot x = x\} \le G.$$
         </div>
       </div>
@@ -234,10 +230,10 @@
             <div class="callout-body">
               <p>Define the map</p>
               $$\begin{aligned} \phi : \operatorname{Orb}(x) &amp;\longrightarrow G/\operatorname{Stab}(x) \\ y = g \cdot x &amp;\longmapsto g\operatorname{Stab}(x) \end{aligned}$$
-              <p>NOTE that $G/\operatorname{Stab}(x)$: not necessarily a group since the stabilizer isn't necessarily normal. Therefore this is a &lt;u&gt;map of sets&lt;/u&gt;, not a homomorphism, so we need only show onto and 1:1</p>
+              <p>NOTE that $G/\operatorname{Stab}(x)$: not necessarily a group since the stabilizer isn't necessarily normal. Therefore this is a <u>map of sets</u>, not a homomorphism, so we need only show onto and 1:1</p>
               <ul>
-                <li>&lt;u&gt;Onto:&lt;/u&gt; Clear, since each left coset $g\operatorname{Stab}(x)$ has $\phi(g \cdot x) = g\operatorname{Stab}(x)$</li>
-                <li>&lt;u&gt;1:1:&lt;/u&gt; Suppose $\exists\, y_1, y_2 \in \operatorname{Orb}(x)$ s.t. $\phi(y_1) = \phi(y_2)$. Then we have $g_1, g_2 \in G$ w/
+                <li><u>Onto:</u> Clear, since each left coset $g\operatorname{Stab}(x)$ has $\phi(g \cdot x) = g\operatorname{Stab}(x)$</li>
+                <li><u>1:1:</u> Suppose $\exists\, y_1, y_2 \in \operatorname{Orb}(x)$ s.t. $\phi(y_1) = \phi(y_2)$. Then we have $g_1, g_2 \in G$ w/
                   $$\phi(y_1) = \phi(g_1 x) = \underbrace{g_1\operatorname{Stab}(x) = g_2\operatorname{Stab}(x)}_{\implies \exists\, h \in \operatorname{Stab}(x) \text{ s.t. } g_1 = g_2h.} = \phi(g_2 x) = \phi(y_2)$$
                   Then $y_1 = g_1 \cdot x = g_2hx = g_2x = y_2$</li>
               </ul>
